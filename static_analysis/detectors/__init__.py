@@ -1,0 +1,1 @@
+"""Registry detector analisis statis."""

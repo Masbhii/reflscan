@@ -1,0 +1,24 @@
+{
+  "status": "1",
+  "message": "OK",
+  "result": [
+    {
+      "SourceCode": "{{\"language\":\"Solidity\",\"sources\":{\"contracts/lib/Helper.sol\":{\"content\":\"pragma solidity 0.8.19;\\n\\nlibrary Helper {\\n    uint256 internal constant ONE = 1;\\n}\"},\"contracts/ReflectSample.sol\":{\"content\":\"pragma solidity 0.8.19;\\n\\nimport \\\"./lib/Helper.sol\\\";\\n\\ncontract ReflectSample {\\n    uint256 public total;\\n}\\n\"}},\"settings\":{\"optimizer\":{\"enabled\":true,\"runs\":200}}}",
+      "ABI": "[]",
+      "ContractName": "ReflectSample",
+      "CompilerVersion": "v0.8.19+commit.7dd6d404",
+      "CompilerType": "solc",
+      "OptimizationUsed": "1",
+      "Runs": "200",
+      "ConstructorArguments": "",
+      "EVMVersion": "Default",
+      "Library": "",
+      "ContractFileName": "contracts/ReflectSample.sol",
+      "LicenseType": "None",
+      "Proxy": "0",
+      "Implementation": "",
+      "SwarmSource": "",
+      "SimilarMatch": ""
+    }
+  ]
+}

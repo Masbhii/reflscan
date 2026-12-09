@@ -1,0 +1,24 @@
+{
+  "status": "1",
+  "message": "OK",
+  "result": [
+    {
+      "SourceCode": "{{\"language\":\"Solidity\",\"sources\":{\"contracts/lib/SafeMath.sol\":{\"content\":\"pragma solidity 0.8.19;\\n\\nlibrary SafeMath {\\n    function sub(uint256 a, uint256 b) internal pure returns (uint256) {\\n        require(b <= a, \\\"underflow\\\");\\n        return a - b;\\n    }\\n}\\n\"},\"contracts/ReflectToken.sol\":{\"content\":\"pragma solidity 0.8.19;\\n\\nimport \\\"./lib/SafeMath.sol\\\";\\n\\ncontract ReflectToken {\\n    using SafeMath for uint256;\\n\\n    mapping(address => uint256) private _rOwned;\\n    uint256 private _tTotal;\\n    uint256 private _rTotal;\\n\\n    function _burn(address account, uint256 amount) internal {\\n        _rOwned[account] = _rOwned[account].sub(amount);\\n        _tTotal = _tTotal.sub(amount);\\n    }\\n}\\n\"}},\"settings\":{\"optimizer\":{\"enabled\":true,\"runs\":200}}}",
+      "ABI": "[]",
+      "ContractName": "ReflectToken",
+      "CompilerVersion": "v0.8.19+commit.7dd6d404",
+      "CompilerType": "solc-j",
+      "OptimizationUsed": "1",
+      "Runs": "200",
+      "ConstructorArguments": "",
+      "EVMVersion": "Default",
+      "Library": "",
+      "ContractFileName": "contracts/ReflectToken.sol",
+      "LicenseType": "None",
+      "Proxy": "0",
+      "Implementation": "",
+      "SwarmSource": "",
+      "SimilarMatch": ""
+    }
+  ]
+}

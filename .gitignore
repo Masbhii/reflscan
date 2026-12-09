@@ -1,0 +1,11 @@
+.env
+*.db
+*.db-wal
+*.db-shm
+logs/
+out/
+foundry/lib/
+foundry/out/
+foundry/cache/
+foundry/test/ReflectionExploit.t.sol
+__pycache__/

@@ -1,0 +1,46 @@
+# Laporan exploit: {{ token }}
+
+| Field | Nilai |
+|-------|-------|
+| Token | `{{ token }}` |
+| Pair | `{{ pair }}` |
+| Chain / blok | {{ chain }} / {{ block }} |
+| Hasil fork test | **{{ "LULUS" if passed else "GAGAL" }}** |
+| Alasan gagal | {{ failure_reason }} |
+| Pair di-exclude | {{ pair_excluded }} |
+| Pair ter-poison | {{ pair_poisoned }} |
+| Arah swap | {{ swap_direction }} |
+
+## Empat langkah yang dibuktikan di fork
+
+1. {{ exploit_steps[0] }}
+2. {{ exploit_steps[1] }}
+3. {{ exploit_steps[2] }}
+4. {{ exploit_steps[3] }}
+
+## Angka
+
+| Field | Nilai (wei) |
+|-------|-------------|
+| balanceOf(pair) setelah burn #1 | {{ pair_balance_after_burn1 }} |
+| balanceOf(pair) setelah burn #2 | {{ inflated_pair_balance }} |
+| Faktor inflasi | {{ inflation_factor }}x |
+| WBNB diterima | {{ wbnb_received_wei }} ({{ wbnb_received }} WBNB) |
+| Profit / reserve | {{ profit_ratio_vs_reserve }} |
+
+## Biaya dan sisa (`rules1`)
+
+| Field | Nilai |
+|-------|-------|
+| Gas terpakai | {{ gas_used }} |
+| Biaya gas | {{ gas_cost_wei }} wei |
+| Profit bersih (setelah gas) | {{ net_profit_wei }} wei |
+| Taken vs reserve | {{ slippage_bps }} bps |
+| Sisa likuiditas pool | {{ remaining_liquidity_bps }} bps |
+
+## Bukti
+
+Log lengkap: `{{ stdout_path }}`
+
+```text
+{{ stdout_tail }}

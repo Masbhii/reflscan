@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "data": {
+    "items": [
+      {
+        "address": "0x1111111111111111111111111111111111111111",
+        "name": "Reflect Test",
+        "symbol": "REFL",
+        "decimals": 9,
+        "liquidity": 18317.25,
+        "volume_24h_usd": 812.44,
+        "price": 0.02316,
+        "holder": 1240,
+        "market_cap": 2316000,
+        "last_trade_unix_time": 1770719861
+      },
+      {
+        "address": "0x2222222222222222222222222222222222222222",
+        "name": "Safu Moon Fork",
+        "symbols": "SAFUM",
+        "decimals": 18,
+        "liquidity": 10640.8,
+        "volume_24h_usd": 2405.91
+      }
+    ],
+    "hasNext": true
+  }
+}

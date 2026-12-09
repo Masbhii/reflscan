@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "pairs": [
+    {
+      "chainId": "bsc",
+      "dexId": "pancakeswap",
+      "url": "https://dexscreener.com/bsc/0x172fcd41e0913e95784454622d1c3724f546f849",
+      "pairAddress": "0x172fcD41E0913e95784454622d1c3724f546f849",
+      "labels": ["v3"],
+      "baseToken": {
+        "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+        "name": "Wrapped BNB",
+        "symbol": "WBNB"
+      },
+      "quoteToken": {
+        "address": "0x55d398326f99059fF775485246999027B3197955",
+        "name": "Tether USD",
+        "symbol": "USDT"
+      },
+      "priceNative": "562.2498",
+      "priceUsd": "562.24",
+      "txns": {
+        "m5": { "buys": 1831, "sells": 1392 },
+        "h1": { "buys": 19874, "sells": 13854 },
+        "h6": { "buys": 70868, "sells": 42659 },
+        "h24": { "buys": 249175, "sells": 130991 }
+      },
+      "volume": { "h24": 70735924.35, "h6": 19351191.19, "h1": 3511110.88, "m5": 393529.35 },
+      "priceChange": { "m5": 0.02, "h1": -0.21, "h6": 1.56, "h24": 1.26 },
+      "liquidity": { "base": 11855, "quote": 2242318, "usd": 8908067.75 },
+      "fdv": 874103822,
+      "marketCap": 874103822,
+      "pairCreatedAt": 1680703943000
+    },
+    {
+      "chainId": "bsc",
+      "dexId": "pancakeswap",
+      "url": "https://dexscreener.com/bsc/0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "pairAddress": "0x1a2b3c4d5e6f708192a3b4c5d6e7f8091a2b3c4d",
+      "baseToken": {
+        "address": "0x1111111111111111111111111111111111111111",
+        "name": "Reflect Test",
+        "symbol": "REFL"
+      },
+      "quoteToken": {
+        "address": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+        "name": "Wrapped BNB",
+        "symbol": "WBNB"
+      },
+      "priceNative": "0.0000412",
+      "priceUsd": "0.02316",
+      "txns": {
+        "h1": { "buys": 12, "sells": 9 },
+        "h6": { "buys": 41, "sells": 33 },
+        "h24": { "buys": 120, "sells": 98 }
+      },
+      "volume": { "h24": 812.44, "h6": 210.19, "h1": 40.02 },
+      "priceChange": { "h1": 0.11, "h6": -2.03, "h24": 4.87 },
+      "liquidity": { "base": 174000000, "quote": 32.5, "usd": 18317.25 }
+    },
+    {
+      "chainId": "eth",
+      "dexId": "uniswap",
+      "url": "https://dexscreener.com/ethereum/0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "pairAddress": "0xdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+      "baseToken": {
+        "address": "0x2222222222222222222222222222222222222222",
+        "name": "Safu Moon Fork",
+        "symbol": "SAFUM"
+      },
+      "quoteToken": {
+        "address": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+        "name": "Wrapped Ether",
+        "symbol": "WETH"
+      },
+      "priceNative": "0.00000021",
+      "priceUsd": "0.00072",
+      "txns": {
+        "h1": { "buys": 3, "sells": 1 },
+        "h24": { "buys": 55, "sells": 47 }
+      },
+      "volume": { "h24": 2405.91, "h1": 12.1 },
+      "priceChange": { "h1": -0.4, "h24": -12.3 },
+      "liquidity": { "base": 4100000000, "quote": 3.1, "usd": 10640.8 }
+    }
+  ]
+}
