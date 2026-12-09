@@ -204,4 +204,10 @@ def _to_finding(result: dict[str, Any]) -> StaticFinding | None:
 
 
 # Modul-level, bukan lokal: `static_analysis/__init__.py` mengimpornya.
-DETECTORS = list(registry().keys())
+# Tuple statis, bukan hasil registry(), supaya modul bisa diimpor tanpa Slither.
+DETECTORS: tuple[str, ...] = (
+    "unit_mismatch",
+    "reflection_unit_mismatch",
+    "burn_pair_inflation",
+    "reflection_burn_pair_inflation",
+)

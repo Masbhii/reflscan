@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reflscan"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "web3>=7,<8",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "typer>=0.12",
+  "jinja2>=3.1",
+  "eth-abi>=5",
+  "eth-utils>=4",
+  "requests>=2.32",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+analyze = ["slither-analyzer==0.10.4"]
+
+[project.scripts]
+reflscan = "reflscan.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+reflscan = ["fork/templates/*.j2", "report/templates/*.j2"]

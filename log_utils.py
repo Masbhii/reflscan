@@ -1,4 +1,8 @@
-"""Logging reflscan: ke konsol, dan ke file logs/{command}_{ts}.log per perintah."""
+"""Logging reflscan: ke konsol, dan ke file logs/{command}_{ts}.log per perintah.
+
+Berkas ini TIDAK bernama `logging.py` supaya tidak membayangi modul stdlib ketika
+direktori kerja ada di sys.path.
+"""
 
 import logging
 from datetime import datetime, timezone

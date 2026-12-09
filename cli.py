@@ -27,7 +27,7 @@ from reflscan.liquidity import factory_and_wrapped as liquidity_factory
 from reflscan.liquidity import find_pair as liquidity_find_pair
 from reflscan.liquidity import pancakeswap
 from reflscan.liquidity import wrapped_for as liquidity_wrapped
-from reflscan.logging import attach_command_log, get_logger
+from reflscan.log_utils import attach_command_log, get_logger
 from reflscan.models import Chain, ExploitProof
 from reflscan.plan.builder import PlanError, build_plan, burn_variant_from_source
 from reflscan.report.builder import render_markdown
