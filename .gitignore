@@ -9,3 +9,6 @@ foundry/out/
 foundry/cache/
 foundry/test/ReflectionExploit.t.sol
 __pycache__/
+.venv/
+*.pyc
+.pytest_cache/

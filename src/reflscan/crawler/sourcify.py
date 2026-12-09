@@ -38,10 +38,16 @@ def fetch_source(
         default="",
     )
     abi = payload.get("abi")
+    if isinstance(abi, list):
+        abi_text = json.dumps(abi)
+    elif isinstance(abi, str):
+        abi_text = abi
+    else:
+        abi_text = ""
     return SourceResult(
         verified=bool(content),
         source_code=content,
-        abi=json.dumps(abi) if isinstance(abi, list) else "",
+        abi=abi_text,
         contract_name="",
         multi_file=len(sources) > 1,
     )

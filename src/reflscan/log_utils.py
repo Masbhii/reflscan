@@ -1,8 +1,4 @@
-"""Logging reflscan: ke konsol, dan ke file logs/{command}_{ts}.log per perintah.
-
-Berkas ini TIDAK bernama `logging.py` supaya tidak membayangi modul stdlib ketika
-direktori kerja ada di sys.path.
-"""
+"""Logging reflscan: ke konsol, dan ke satu file logs/{command}_{ts}.log per perintah."""
 
 import logging
 from datetime import datetime, timezone
@@ -13,20 +9,30 @@ _FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 
 
 def get_logger(name: str = "reflscan") -> logging.Logger:
-    logger = logging.getLogger(name)
-    if not logger.handlers:
+    """Logger anak; handler hanya dipasang sekali di induk `reflscan`."""
+    root = logging.getLogger("reflscan")
+    if not root.handlers:
         handler = logging.StreamHandler()
         handler.setFormatter(logging.Formatter(_FORMAT))
-        logger.addHandler(handler)
-        logger.setLevel(logging.INFO)
-    return logger
+        root.addHandler(handler)
+        root.setLevel(logging.INFO)
+        root.propagate = False
+    return logging.getLogger(name)
 
 
 def attach_command_log(command: str) -> Path:
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     ts = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     path = LOG_DIR / f"{command}_{ts}.log"
+
+    root = logging.getLogger("reflscan")
+    get_logger()
+    for existing in list(root.handlers):
+        if isinstance(existing, logging.FileHandler):
+            root.removeHandler(existing)
+            existing.close()
+
     handler = logging.FileHandler(path, encoding="utf-8")
     handler.setFormatter(logging.Formatter(_FORMAT))
-    get_logger().addHandler(handler)
+    root.addHandler(handler)
     return path

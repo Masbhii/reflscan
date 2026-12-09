@@ -132,18 +132,22 @@ def is_dead(
 ) -> tuple[bool, str]:
     """Putuskan kandidat "mati". Kembalian (lolos, alasan gagal pertama).
 
-    Longgar dengan sengaja: satu sinyal cukup, selama pool tidak terlalu hidup.
+    Sinyal lp/tax/renounce TIDAK menolak sendiri-sendiri: ketiganya sering tidak
+    terbaca saat screen (cache source belum ada, owner belum renounce, LP tak pernah
+    dibakar). Yang menolak hanya volume, dan volume hanya menolak bila tidak ada
+    satu pun sinyal pendukung.
     """
     if swap_count_value > cfg.max_swaps_window:
         return False, f"terlalu hidup: {swap_count_value} swap > {cfg.max_swaps_window}"
 
     lp_ok = lp_burn_bps_value >= cfg.min_lp_burn_bps
     high_tax = tax_bps_value is not None and tax_bps_value >= cfg.min_tax_bps
+    has_signal = lp_ok or high_tax or owner["renounced"]
 
-    if not (lp_ok or high_tax or owner["renounced"]):
+    if not has_signal and swap_count_value > cfg.max_swaps_window // 4:
         return False, (
-            f"tanpa sinyal mati (lp {lp_burn_bps_value}bps, tax {tax_bps_value}, "
-            "owner aktif)"
+            f"tanpa sinyal mati dan masih aktif ({swap_count_value} swap, "
+            f"lp {lp_burn_bps_value}bps, tax {tax_bps_value})"
         )
     return True, ""
 

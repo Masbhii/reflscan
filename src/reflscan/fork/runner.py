@@ -19,6 +19,7 @@ from reflscan import rpc as rpc_pool
 from reflscan.fork.economics import (
     gas_cost_wei,
     gwei_to_wei,
+    is_profitable,
     net_profit_wei,
     remaining_liquidity_bps,
     slippage_bps,
@@ -123,6 +124,38 @@ def _fork_url(chain: str, explicit: str | None) -> str:
     return listed[0]
 
 
+FOUNDRY_BIN = Path.home() / ".foundry" / "bin"
+
+
+def _resolve_forge(explicit: str) -> str:
+    """Cari binary Foundry, bukan shim lain bernama `forge` (mis. Laravel Herd)."""
+    for candidate in (
+        explicit if explicit != "forge" else "",
+        os.environ.get("FORGE_BIN", ""),
+        str(FOUNDRY_BIN / ("forge.exe" if os.name == "nt" else "forge")),
+        "/usr/local/bin/forge",
+    ):
+        if candidate and Path(candidate).exists():
+            return candidate
+    if _is_laravel_forge(explicit):
+        raise ForkRunError(
+            f"`{explicit}` yang ditemukan bukan Foundry (shim Laravel Herd). "
+            "Set FORGE_BIN ke path forge Foundry, atau beri --forge."
+        )
+    return explicit
+
+
+def _is_laravel_forge(binary: str) -> bool:
+    try:
+        out = subprocess.run(
+            [binary, "--version"], capture_output=True, text=True, timeout=30, check=False
+        )
+    except (OSError, subprocess.SubprocessError):
+        return False
+    text = f"{out.stdout}{out.stderr}".lower()
+    return "laravelzero" in text or "collision" in text
+
+
 def run_fork_test(
     chain: Chain,
     *,
@@ -152,8 +185,9 @@ def run_fork_test(
     except ValueError as exc:  # pragma: no cover
         raise ForkRunError(f"{TEST_PATH} tidak berada di bawah {FOUNDRY_DIR}/") from exc
 
+    forge_bin = _resolve_forge(forge)
     gas_price_wei = gwei_to_wei(gas_price_gwei)
-    command = [forge, "test", "--match-path", match_path, "-vvv"]
+    command = [forge_bin, "test", "--match-path", match_path, "-vvv"]
     env = {**os.environ, "FORK_RPC_URL": resolved_rpc}
 
     try:
@@ -168,7 +202,7 @@ def run_fork_test(
         )
     except FileNotFoundError as exc:
         raise ForkRunError(
-            f"`{forge}` tidak ditemukan; pasang Foundry (`foundryup`) atau beri --forge"
+            f"`{forge_bin}` tidak ditemukan; pasang Foundry (`foundryup`) atau beri --forge"
         ) from exc
     except subprocess.TimeoutExpired as exc:
         raise ForkRunError(

@@ -1,0 +1,2 @@
+[console_scripts]
+reflscan = reflscan.cli:app

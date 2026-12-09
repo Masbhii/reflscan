@@ -28,15 +28,15 @@ class Settings(BaseSettings):
     min_liquidity_usd: float = 10.0
     # Ambang reserve: WBNB di BSC, WETH di ETH. 10 WBNB di ETH menyaring hampir
     # semua pair, jadi ETH punya ambang sendiri.
-    min_reserve_wbnb: float = 10.0
+    min_reserve_wbnb: float = 0.02
     eth_min_reserve_weth: float = 0.05
 
     max_candidates: int = 500
     max_volume_usd: float | None = None
 
     # Filter "token mati" (screen). Semua on-chain, semua best-effort.
-    min_lp_burn_bps: int = 5_000
-    max_swaps_window: int = 50
+    min_lp_burn_bps: int = 3_000
+    max_swaps_window: int = 200
     min_tax_bps: int = 300
 
     # Harga gas yang dipakai gate ekonomi (`reflscan validate`). Ini ASUMSI operator,

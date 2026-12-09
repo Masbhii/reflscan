@@ -1,0 +1,17 @@
+Metadata-Version: 2.4
+Name: reflscan
+Version: 0.1.0
+Requires-Python: >=3.11
+Requires-Dist: web3<8,>=7
+Requires-Dist: pydantic>=2.7
+Requires-Dist: pydantic-settings>=2.3
+Requires-Dist: typer>=0.12
+Requires-Dist: jinja2>=3.1
+Requires-Dist: eth-abi>=5
+Requires-Dist: eth-utils>=4
+Requires-Dist: requests>=2.32
+Provides-Extra: dev
+Requires-Dist: pytest>=8; extra == "dev"
+Requires-Dist: responses>=0.25; extra == "dev"
+Provides-Extra: analyze
+Requires-Dist: slither-analyzer<0.12,>=0.11; extra == "analyze"

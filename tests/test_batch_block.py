@@ -1,7 +1,7 @@
 from reflscan import db as store
 from reflscan.cli import _batch_targets
 
-GATE = "reflection-burn_pair-inflation"
+GATE = "reflection-burn-pair-inflation"
 
 
 def test_satu_token_sekali(tmp_path):
@@ -16,4 +16,4 @@ def test_satu_token_sekali(tmp_path):
     store.add_finding(
         conn, token="0x" + "11" * 20, rule=GATE, severity="high", evidence={}
     )
-    assert len(_batch_targets(conn, "bsc", 5)) == 1
+    assert len(_batch_targets(conn, "bsc", 5, 0.0)) == 1

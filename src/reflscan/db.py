@@ -265,7 +265,7 @@ def list_tokens(
         params.append(min_liquidity)
     if where:
         sql += " WHERE " + " AND ".join(where)
-    sql += " ORDER BY liquidity_bnb DESC, address"
+    sql += " ORDER BY created_at DESC, address"
     if limit is not None:
         sql += " LIMIT ?"
         params.append(limit)

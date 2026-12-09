@@ -118,6 +118,16 @@ def _burn_variant_for(conn, chain: str, token: str, override: int | None) -> int
     return _variant_from_source(cast(Chain, chain), token)
 
 
+def _variants_for(conn, chain: str, token: str, override: int | None) -> list[int]:
+    """Varian yang dicoba berurutan: override, atau 0 lalu 1 bila tak bisa disimpulkan."""
+    if override is not None:
+        return [override]
+    try:
+        return [_burn_variant_for(conn, chain, token, None)]
+    except typer.BadParameter:
+        return [0, 1]
+
+
 def _latest_block(chain: str) -> int:
     return int(liquidity_connect(_rpc_url(chain), cast(Chain, chain)).eth.block_number)
 
@@ -314,8 +324,19 @@ def screen(
 
         burned = deadness.lp_burn_bps(w3, pair)
         swaps = deadness.swap_count(w3, pair, head, window)
-        tax = deadness.tax_bps(w3, token, _cached_source(c, token))
-        owner = deadness.owner_state(w3, token, pair)
+        source = _cached_source(c, token)
+        if source is None:
+            try:
+                fetched = sources.fetch_any(c, token)
+                source = fetched.source_code
+                (Path("logs") / "sources" / c).mkdir(parents=True, exist_ok=True)
+                (Path("logs") / "sources" / c / f"{token}.sol").write_text(
+                    source, encoding="utf-8"
+                )
+            except sources.AllProvidersFailed:
+                source = None
+        tax = deadness.tax_bps(w3, token, source)
+        owner = deadness.owner_state(w3, token)
 
         store.upsert_pair(
             conn,
@@ -425,6 +446,7 @@ def validate(
     token: str | None = typer.Option(None, "--token"),
     block: int | None = typer.Option(None, "--block"),
     burn_variant: int | None = typer.Option(None, "--burn-variant"),
+    forge: str = typer.Option("forge", "--forge"),
     chain: str = typer.Option("bsc", "--chain"),
     db: Path = typer.Option(Path("reflscan.db"), "--db"),
 ) -> None:
@@ -456,20 +478,28 @@ def validate(
 
     proofs = []
     for target in targets:
-        variant = _burn_variant_for(conn, c, target["token"], burn_variant)
-        try:
-            proof = run_fork_test(
-                c,
-                token=target["token"],
-                pair=target["pair"],
-                wbnb=target["wbnb"],
-                block=shared_block,
-                burn_variant=variant,
-                rpc_url=rpc,
-                gas_price_gwei=settings.gas_price_gwei,
-            )
-        except ForkRunError as exc:
-            typer.echo(f"[SKIP] {target['token']}: {exc}")
+        proof = None
+        for variant in _variants_for(conn, c, target["token"], burn_variant):
+            try:
+                candidate = run_fork_test(
+                    c,
+                    token=target["token"],
+                    pair=target["pair"],
+                    wbnb=target["wbnb"],
+                    block=shared_block,
+                    burn_variant=variant,
+                    rpc_url=rpc,
+                    gas_price_gwei=settings.gas_price_gwei,
+                    forge=forge,
+                )
+            except ForkRunError as exc:
+                typer.echo(f"[SKIP] {target['token']}: {exc}")
+                proof = None
+                break
+            proof = candidate
+            if candidate.passed or candidate.failure_reason != "forge_test_failed":
+                break  # gagal sungguhan, bukan salah varian
+        if proof is None:
             continue
         assert proof.block == shared_block, "bukti keluar dari blok batch"
         store.add_exploit(conn, proof)
